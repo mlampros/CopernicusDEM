@@ -8,6 +8,11 @@
 <url><loc>/reference/aoi_geom_save_tif_matches.html</loc></url>
 <url><loc>/reference/compute_elapsed_time.html</loc></url>
 <url><loc>/reference/create_VRT_from_dir.html</loc></url>
+<url><loc>/reference/dem_bucket_url.html</loc></url>
+<url><loc>/reference/dem_download_aria2c.html</loc></url>
+<url><loc>/reference/dem_download_https.html</loc></url>
+<url><loc>/reference/dem_tile_cells.html</loc></url>
+<url><loc>/reference/dem_tiles_of_aoi.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
 <url><loc>/reference/inner_elapsed_time.html</loc></url>
 </urlset>
