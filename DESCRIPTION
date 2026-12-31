@@ -4,7 +4,7 @@ Title: Copernicus Digital Elevation Models
 Version: 1.1.0
 Date: 2026-12-31
 Authors@R: c( person(given = "Lampros", family = "Mouselimis", email = "mouselimislampros@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "https://orcid.org/0000-0002-8024-1546")))
-URL: https://github.com/mlampros/CopernicusDEM
+URL: https://github.com/mlampros/CopernicusDEM, https://mlampros.github.io/CopernicusDEM/
 BugReports: https://github.com/mlampros/CopernicusDEM/issues
 Description: Copernicus Digital Elevation Model datasets (DEM) of 90 and 30 meters resolution, downloaded for an Area of Interest from the public buckets of the Registry of Open Data on 'AWS (Amazon Web Services)' (an 'AWS' account is not required). The Copernicus (DEM) represents the surface of the Earth including buildings, infrastructure and vegetation.
 License: GPL-3

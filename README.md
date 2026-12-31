@@ -1,7 +1,6 @@
 [![R-CMD-check](https://github.com/mlampros/CopernicusDEM/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mlampros/CopernicusDEM/actions/workflows/R-CMD-check.yaml)
 [![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/CopernicusDEM)](https://CRAN.R-project.org/package=CopernicusDEM)
 [![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/CopernicusDEM?color=blue)](https://www.r-pkg.org/pkg/CopernicusDEM)
-<a href="https://www.buymeacoffee.com/VY0x8snyh" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="21px" ></a>
 [![Dependencies](https://tinyverse.netlify.app/badge/CopernicusDEM)](https://CRAN.R-project.org/package=CopernicusDEM)
 
 

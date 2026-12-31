@@ -1,0 +1,5 @@
+url: https://mlampros.github.io/CopernicusDEM/
+
+template:
+  bootstrap: 5
+  bootswatch: cerulean
