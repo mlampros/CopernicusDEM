@@ -3,15 +3,32 @@
 # reached, unless the environment variable COPERNICUSDEM_REQUIRE_NETWORK is "true" (the Github Actions set it, so that
 # a download problem on Linux, Windows or macOS fails the check and is not skipped).
 
+bucket_reached = new.env()           # a bucket that was reached once is not asked again in the same run of the tests
+
 skip_if_no_bucket = function(resolution = 30) {
   testthat::skip_on_cran()
   url_tiles = paste0("https://copernicus-dem-", resolution, "m.s3.amazonaws.com/tileList.txt")
-  reached = tryCatch({
-    h = curl::new_handle(nobody = TRUE, connecttimeout = 20, timeout = 40)
-    curl::curl_fetch_memory(url_tiles, handle = h)$status_code == 200
-  }, error = function(e) FALSE)
+  key = as.character(resolution)
+  problem = NULL
+
+  if (!isTRUE(bucket_reached[[key]])) {
+    for (try_n in 1:3) {                # a single request can fail for a moment: the bucket is asked up to 3 times
+      problem = tryCatch({
+        h = curl::new_handle(nobody = TRUE, connecttimeout = 20, timeout = 40)
+        status = curl::curl_fetch_memory(url_tiles, handle = h)$status_code
+        if (status == 200) NULL else paste("http status", status)
+      }, error = function(e) conditionMessage(e))
+      if (is.null(problem)) {
+        bucket_reached[[key]] = TRUE
+        break
+      }
+      if (try_n < 3) Sys.sleep(5)
+    }
+  }
+  reached = isTRUE(bucket_reached[[key]])
+
   if (!reached && identical(Sys.getenv("COPERNICUSDEM_REQUIRE_NETWORK"), "true")) {
-    stop("The bucket of the ", resolution, " meter tiles can not be reached (", url_tiles, ")")
+    stop("The bucket of the ", resolution, " meter tiles can not be reached after 3 tries (", url_tiles, "): ", problem)
   }
   testthat::skip_if_not(reached, paste0("the bucket of the ", resolution, " meter tiles can not be reached"))
 }
