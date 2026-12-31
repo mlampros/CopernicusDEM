@@ -10,21 +10,24 @@ aoi_geom_save_tif_matches(
   resolution = 90,
   crs_value = 4326,
   threads = parallel::detectCores(),
-  verbose = FALSE
+  verbose = FALSE,
+  use_aria2c = FALSE
 )
 }
 \arguments{
-\item{sf_or_file}{either an 'sf'(simple features) object or a .geojson file specifying the AOI (Area of Interest) for which the Digital Elevation Models (DEM) files should be downloaded}
+\item{sf_or_file}{either an 'sf'(simple features) object or a .geojson file specifying the AOI (Area of Interest) for which the Digital Elevation Models (DEM) files should be downloaded. The input can be in any Coordinates Reference System (it is transformed to EPSG:4326 to find the tiles)}
 
-\item{dir_save_tifs}{a valid path to a directory where the .tif files should be saved}
+\item{dir_save_tifs}{a valid path to a directory where the .tif files should be saved (it is created if it does not exist)}
 
 \item{resolution}{an integer value specifying the elevation resolution. The Copernicus Digital ELevation Models (DEM) currently include 90 and 30 meter resolution data}
 
-\item{crs_value}{an integer value specifying the Coordinates Reference System (CRS) value of the Digital ELevation Models (DEM) which is by default 4326}
+\item{crs_value}{an integer value specifying the Coordinates Reference System (CRS) value of the input 'sf_or_file' in case that it is a file or an 'sf' object without a Coordinates Reference System, which is by default 4326}
 
-\item{threads}{an integer that specifies the number of threads to use in parallel when downloading the .tif files}
+\item{threads}{an integer that specifies the number of .tif files that are downloaded at the same time}
 
 \item{verbose}{a boolean. If TRUE then information will be printed out in the console}
+
+\item{use_aria2c}{a boolean. If TRUE, then the 'aria2c' command line tool (it has to be installed) will be used for the downloading of the DEM files, rather than the 'curl' R package}
 }
 \value{
 a list object of length 2
@@ -33,6 +36,16 @@ a list object of length 2
 Download the elevation .tif files that intersect either with an input sf (simple features) object or with a .geojson file
 }
 \details{
+The .tif files are downloaded using https from the public 'copernicus-dem-30m' and 'copernicus-dem-90m' buckets of the Registry of Open Data on AWS.
+Neither the 'awscli' command line tool nor an AWS account or credentials are required. If one or more of the .tif files can not be downloaded
+then the function gives an error that includes the names of these files (the remaining files are saved). A download that was interrupted is continued
+the next time that the function is called with the same directory.
+
+The s2 spherical geometry of the 'sf' package is switched off inside the function (and restored afterwards) because the tiles are cells in longitude and
+latitude degrees, therefore the user does not have to use 'sf::sf_use_s2(FALSE)'.
+
+A few tiles (for instance in Armenia and Azerbaijan) are not released in 30 meter resolution. If the Area of Interest includes such tiles the function gives a warning.
+
 Download Computation time: Based on a sample of 90 meter resolution images that I downloaded each file was approximately 5 MB which means in total I had to download 130 GB of
 data (in case I intended to download all 20.000 files of the land areas worldwide). Therefore it is wise to download data based on the intersection of the input Area of Interest (AOI)
 and an existing tile-grid of the Digital Elevation Model (DEM)
@@ -78,6 +91,7 @@ save_matches = CopernicusDEM::aoi_geom_save_tif_matches(sf_or_file = sf_obj,
                                                         resolution = 30,
                                                         crs_value = 4326,
                                                         threads = parallel::detectCores(),
+                                                        # use_aria2c = TRUE,
                                                         verbose = TRUE)
 }
 }
@@ -86,5 +100,5 @@ https://registry.opendata.aws/copernicus-dem/
 
 https://copernicus-dem-30m.s3.amazonaws.com/readme.html
 
-https://spacedata.copernicus.eu/en/web/guest/collections/copernicus-digital-elevation-model/
+https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM
 }

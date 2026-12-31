@@ -1,4 +1,14 @@
 ^\.ccache$
 ^\.git$
 ^\.github$
-^tic\.R$
+^.*\.Rproj$
+^\.Rproj\.user$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^CLAUDE\.md$
+^\.claude$
+^FINDINGS\.md$
+^PERF_BASELINE\.md$
+^REFACTOR\.md$
+^REVIEW\.md$

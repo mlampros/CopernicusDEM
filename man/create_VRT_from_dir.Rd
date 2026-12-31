@@ -16,7 +16,7 @@ create_VRT_from_dir(
 
 \item{output_path_VRT}{a valid path to a file where the Virtual Raster (VRT) will be saved}
 
-\item{file_extension}{a character string specifying the image file extension from which the .vrt file will be built}
+\item{file_extension}{a character string specifying the image file extension from which the .vrt file will be built (the file names must end with this extension, upper and lower case letters are not distinguished)}
 
 \item{verbose}{a boolean. If TRUE then information will be printed out in the console}
 }
@@ -70,8 +70,8 @@ res_vrt = CopernicusDEM::create_VRT_from_dir(dir_tifs = DIR_SAVE,
 # consist of multiple files, i.e. a mosaic) and plot it
 #......................................................
 
-rst = raster::raster(VRT_out)
-sp::plot(rst)
+rst = terra::rast(VRT_out)
+terra::plot(rst)
 
 }
 }

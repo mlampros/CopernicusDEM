@@ -1,29 +1,56 @@
-
-[![tic](https://github.com/mlampros/CopernicusDEM/workflows/tic/badge.svg?branch=master)](https://github.com/mlampros/CopernicusDEM/actions)
-[![CRAN_Status_Badge](http://www.r-pkg.org/badges/version/CopernicusDEM)](http://cran.r-project.org/package=CopernicusDEM)
-[![Downloads](http://cranlogs.r-pkg.org/badges/grand-total/CopernicusDEM?color=blue)](http://www.r-pkg.org/pkg/CopernicusDEM)
+[![R-CMD-check](https://github.com/mlampros/CopernicusDEM/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mlampros/CopernicusDEM/actions/workflows/R-CMD-check.yaml)
+[![CRAN_Status_Badge](https://www.r-pkg.org/badges/version/CopernicusDEM)](https://CRAN.R-project.org/package=CopernicusDEM)
+[![Downloads](https://cranlogs.r-pkg.org/badges/grand-total/CopernicusDEM?color=blue)](https://www.r-pkg.org/pkg/CopernicusDEM)
 <a href="https://www.buymeacoffee.com/VY0x8snyh" target="_blank"><img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="21px" ></a>
-[![Dependencies](https://tinyverse.netlify.com/badge/CopernicusDEM)](https://cran.r-project.org/package=CopernicusDEM)
+[![Dependencies](https://tinyverse.netlify.app/badge/CopernicusDEM)](https://CRAN.R-project.org/package=CopernicusDEM)
 
 
 ## CopernicusDEM
 
 <br>
 
-Copernicus Digital Elevation Model datasets (DEM) of 90 and 30 meters resolution using the 'awscli' command line tool. The Copernicus (DEM) is included in the Registry of Open Data on AWS. Details on how to use the R package can be found both in the Vignette and in the [blog post](http://mlampros.github.io/2021/05/21/copernicusDEM_package/).
+Copernicus Digital Elevation Model datasets (DEM) of 90 and 30 meters resolution for an Area of Interest. The Copernicus (DEM) is included in the [Registry of Open Data on AWS](https://registry.opendata.aws/copernicus-dem/). Details on how to use the R package can be found both in the Vignette and in the [blog post](https://mlampros.github.io/2021/05/21/copernicusDEM_package/).
 
 <br>
 
 **System Requirements**:
 
-This R package uses the command line **awscli** internally, which has to be installed first in the Operating System. 
+Beginning from version **1.1.0** the package downloads the elevation (.tif) files using https from the public *copernicus-dem-30m* and *copernicus-dem-90m* buckets (with the [curl](https://CRAN.R-project.org/package=curl) R package). The **awscli** command line tool, an AWS account and the *aws configure* step **are not required any more**.
 
 <br>
 
-On **Ubuntu** this can be done using:
+```R
+
+DIR_SAVE = file.path(tempdir(), 'DIR_SAVE_DEM')
+
+WKT = 'POLYGON((61.5234 27.0591, 63.6328 27.0591, 63.6328 28.1495, 61.5234 28.1495, 61.5234 27.0591))'
+sf_obj = sf::st_as_sfc(WKT, crs = 4326)
+
+save_matches = CopernicusDEM::aoi_geom_save_tif_matches(sf_or_file = sf_obj,
+                                                        dir_save_tifs = DIR_SAVE,
+                                                        resolution = 90,
+                                                        threads = 3,
+                                                        verbose = TRUE)
+
+VRT_out = file.path(tempdir(), 'DEM.vrt')
+
+res_vrt = CopernicusDEM::create_VRT_from_dir(dir_tifs = DIR_SAVE,
+                                             output_path_VRT = VRT_out,
+                                             verbose = TRUE)
+```
+
+<br>
+
+If one or more of the .tif files can not be downloaded the function gives an error that includes the names of these files. A download that was interrupted is continued the next time that the function is called with the same directory.
+
+<br>
+
+**aria2c** (optional):
+
+There is also the option to use the **aria2c** command line tool for the downloading (the *use_aria2c* parameter of the *aoi_geom_save_tif_matches()* function). It has to be installed first. On **Ubuntu** this can be done using:
 
 ```R
-sudo apt install -y awscli
+sudo apt install -y aria2
 
 ```
 
@@ -32,54 +59,16 @@ sudo apt install -y awscli
 On **Macintosh** use,
 
 ```R
-brew install awscli
+brew install aria2
 
 ```
 
 <br>
 
-and on **Windows 10** (tested) open the command line (cmd) and type,
+and on **Windows** (using the [chocolatey](https://chocolatey.org/) package manager),
 
 ```R
-msiexec.exe /i https://awscli.amazonaws.com/AWSCLIV2.msi
-
-```
-
-which will open a new window ('AWS command line interface v2 Setup'), then click twice on 'next' and then 'install' and 'allow the device to make changes' and once another window pop-ups click 'finish'
-
-<br>
-
-Then verify the installation using,
-
-```R
-aws --version
-
-```
-
-<br>
-
-and proceed to **configure aws** using either 
-
-```R
-aws configure
-
-```
-
-or
-
-```R
-export AWS_ACCESS_KEY_ID=xxxxxxxxx
-export AWS_SECRET_ACCESS_KEY=xxxxxxxxx
-export AWS_DEFAULT_REGION=eu-central-1
-
-```
-
-<br>
-
-To check that **awscli** was installed and configured successfully run the following line in the command line. It returns the first 10 files of the 90 meter DEM product (for verification purposes),
-
-```R
-aws s3 ls s3://copernicus-dem-90m | head -n 10
+choco install aria2
 
 ```
 
@@ -114,9 +103,9 @@ If you use the **CopernicusDEM** R package in your paper or research please cite
 @Manual{,
   title = {{CopernicusDEM}: Copernicus Digital Elevation Models},
   author = {Lampros Mouselimis},
-  year = {2024},
+  year = {2026},
   doi = 10.32614/CRAN.package.CopernicusDEM,
-  note = {R package version 1.0.5 produced using Copernicus
+  note = {R package version 1.1.0 produced using Copernicus
     WorldDEMTM-90 DLR e.V. 2010-2014 and Airbus Defence and Space
     GmbH 2014-2018 provided under COPERNICUS by the European Union
     and ESA; all rights reserved},

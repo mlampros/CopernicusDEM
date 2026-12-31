@@ -1,24 +1,26 @@
 Package: CopernicusDEM
 Type: Package
 Title: Copernicus Digital Elevation Models
-Version: 1.0.5
-Date: 2024-12-09
+Version: 1.1.0
+Date: 2026-12-31
 Authors@R: c( person(given = "Lampros", family = "Mouselimis", email = "mouselimislampros@gmail.com", role = c("aut", "cre"), comment = c(ORCID = "https://orcid.org/0000-0002-8024-1546")))
 URL: https://github.com/mlampros/CopernicusDEM
-Description: Copernicus Digital Elevation Model datasets (DEM) of 90 and 30 meters resolution using the 'awscli' command line tool. The Copernicus (DEM) is included in the Registry of Open Data on 'AWS (Amazon Web Services)' and represents the surface of the Earth including buildings, infrastructure and vegetation.
+BugReports: https://github.com/mlampros/CopernicusDEM/issues
+Description: Copernicus Digital Elevation Model datasets (DEM) of 90 and 30 meters resolution, downloaded for an Area of Interest from the public buckets of the Registry of Open Data on 'AWS (Amazon Web Services)' (an 'AWS' account is not required). The Copernicus (DEM) represents the surface of the Earth including buildings, infrastructure and vegetation.
 License: GPL-3
 Copyright: inst/COPYRIGHTS.pdf
 Encoding: UTF-8
-SystemRequirements: awscli: apt install -y awscli (deb), aws-configure: aws configure (deb)
+SystemRequirements: aria2 (optional): apt install -y aria2 (deb)
 Depends: R(>= 3.5)
 Imports:
+    curl (>= 5.0.0),
     glue,
-    sf, 
+    sf,
     utils,
-    doParallel,
-    foreach
-RoxygenNote: 7.3.0
+    parallel
+RoxygenNote: 7.3.2
 Suggests: 
+    testthat (>= 3.2.0),
     rmarkdown,
     knitr,
     data.table,
@@ -26,3 +28,4 @@ Suggests:
     mapview,
     terra
 VignetteBuilder: knitr
+Config/testthat/edition: 3
